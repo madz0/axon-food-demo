@@ -6,6 +6,10 @@ class FoodCartCreatedEvent(
         val foodCartId: UUID
 )
 
+data class FoodCartCreatedExternalEvent(
+        val foodCartId: UUID
+)
+
 data class ProductSelectedEvent(
         val foodCartId: UUID,
         val productId: UUID,

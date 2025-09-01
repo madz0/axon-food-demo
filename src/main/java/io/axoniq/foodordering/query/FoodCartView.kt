@@ -1,11 +1,11 @@
 package io.axoniq.foodordering.query
 
+import jakarta.persistence.ElementCollection
+import jakarta.persistence.Entity
+import jakarta.persistence.FetchType
+import jakarta.persistence.Id
 import org.springframework.data.jpa.repository.JpaRepository
 import java.util.*
-import javax.persistence.ElementCollection
-import javax.persistence.Entity
-import javax.persistence.FetchType
-import javax.persistence.Id
 
 @Entity
 data class FoodCartView(
@@ -28,7 +28,7 @@ data class FoodCartView(
      * The [productId] is not important for the bi-function, hence it's replaced by `_`.
      * Lastly, the `quantity` field in the bi-function is nullable, thus explaining why the elvis operator is in place.
      *
-     * If the left over quantity is zero, the product will be completely removed from the map.
+     * If the leftover quantity is zero, the product will be completely removed from the map.
      */
     fun removeProducts(productId: UUID, amount: Int) {
         val leftOverQuantity = products.compute(productId) { _, quantity -> (quantity ?: 0) - amount }

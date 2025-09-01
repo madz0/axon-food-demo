@@ -35,19 +35,19 @@ class FoodOrderingController {
     }
 
     @PostMapping("/{foodCartId}/select/{productId}/quantity/{quantity}")
-    public void selectProduct(@PathVariable("foodCartId") String foodCartId,
+    public CompletableFuture<Void> selectProduct(@PathVariable("foodCartId") String foodCartId,
                               @PathVariable("productId") String productId,
                               @PathVariable("quantity") Integer quantity) {
-        commandGateway.send(new SelectProductCommand(
+        return commandGateway.send(new SelectProductCommand(
                 UUID.fromString(foodCartId), UUID.fromString(productId), quantity
         ));
     }
 
     @PostMapping("/{foodCartId}/deselect/{productId}/quantity/{quantity}")
-    public void deselectProduct(@PathVariable("foodCartId") String foodCartId,
+    public CompletableFuture<Void> deselectProduct(@PathVariable("foodCartId") String foodCartId,
                                 @PathVariable("productId") String productId,
                                 @PathVariable("quantity") Integer quantity) {
-        commandGateway.send(new DeselectProductCommand(
+        return commandGateway.send(new DeselectProductCommand(
                 UUID.fromString(foodCartId), UUID.fromString(productId), quantity
         ));
     }
